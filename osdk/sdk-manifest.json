@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-toshi-kozan-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiToshiKozan",
+  "ontologySha256": "a461e879871f1db598493ccd6e50e5ea286a8ed95b90824ed0415a01d143a300",
+  "ontologyMetadataSha256": "57474ffa90aaeb4b73e2e19376fdf4dbc6c0da7fa5708a0c530978f41258a391",
+  "sdkTreeSha256": "06b32953cf514dd5e52f52af7a057319f5ba6f83b9b76f831c5038d415b56c3c",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "fab6ccbf581264f3b03c4a180a82b1e3db346d6121800bb0c9f5f4772447dc4c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2395283c77353df8cc329be09d65868d900dc5c5ebfa1b83146dd3bd73be27b5"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7fe2715591cb1069d87dbf075eb626d87f602bca423a6d40c06389ae18b7d6eb"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCollectionDepot.ts",
+      "sha256": "353e065e0e6601e454362d7ecfd466a06ef10804ea0e9465bd923837d795175b"
+    },
+    {
+      "path": "sdk/ontology/actions/declarePipelineBoundary.ts",
+      "sha256": "b1e6079f0d7854dcbc65ff0efd30ffab940ebb20562ce6a0ff531845aaae2ad7"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceDepotAcceptancePolicy.ts",
+      "sha256": "2f0cba4d3353351c0ae3569b09bc29ad8d62c037c9f778be26c9df502d80a0f2"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSafetyHandbook.ts",
+      "sha256": "38866926c3731d1b820e7ec091c30d8f3cab08e678d23c3e66f573ff5233094d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMaterialCatalogEntry.ts",
+      "sha256": "a753ec36b07dfa3a49db43eea2ace31cf79d8ad2bc8892c7f4ff1fd9963013ff"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d5b94ef25ae77a6ac3986fee0be4a1f0bf5bdc2c0e79f15896628c8deae479de"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "44445c4af9b7ddd8368c710bb23f35a90b79e3355b8cd3d4f2451823bee61ec3"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionDepot.ts",
+      "sha256": "09612e0e1ce4c551222ba8458c1d39682e98866e2d7e34cbdd4f692b0501ffa2"
+    },
+    {
+      "path": "sdk/ontology/objects/DepotAcceptancePolicy.ts",
+      "sha256": "1e0e83e3d647cdc179859ca8037d0325817860d9dd3d9a4cb760b10134335205"
+    },
+    {
+      "path": "sdk/ontology/objects/PipelineBoundary.ts",
+      "sha256": "01037d27d76c90288ce7cff0175246be295abaebdecd1220274b733fad0cc42a"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoverableMaterial.ts",
+      "sha256": "ae8ee49dd25196f1307f1901d828a6d7aa48701f44836af4c8a7c17d4ef01e85"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyHandbook.ts",
+      "sha256": "6eb93898b824cfc379a6ad738515b3b50e4a542acdbc20e9ed7cb8e4822e4a1a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
