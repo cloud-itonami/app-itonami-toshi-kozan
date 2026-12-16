@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-collection-depot": {
       "apiName": "activate-collection-depot",
-      "description": "Marks a collection depot as operational and records the activation timestamp.",
+      "description": "Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.",
       "displayName": "Activate Collection Depot",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "acceptancePolicy": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AcceptancePolicy",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -124,25 +133,16 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "lastVerifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastVerifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "operatorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "regionCode": {
@@ -152,6 +152,15 @@
           "description": "",
           "displayName": "RegionCode",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +187,7 @@
     },
     "declare-pipeline-boundary": {
       "apiName": "declare-pipeline-boundary",
-      "description": "Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.",
+      "description": "Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.",
       "displayName": "Declare Pipeline Boundary",
       "operations": [
         {
@@ -187,22 +196,22 @@
         }
       ],
       "parameters": {
-        "boundaryLabel": {
+        "boundaryName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BoundaryLabel",
+          "displayName": "BoundaryName",
           "required": true,
           "typeClasses": []
         },
-        "consentMechanism": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConsentMechanism",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -241,12 +250,197 @@
           "required": true,
           "typeClasses": []
         },
-        "excludedOperations": {
+        "executionMode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExcludedOperations",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDeclared": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDeclared",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pipelineScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PipelineScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicSurfaceScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicSurfaceScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.declare-pipeline-boundary",
+      "status": "ACTIVE"
+    },
+    "enforce-depot-acceptance-policy": {
+      "apiName": "enforce-depot-acceptance-policy",
+      "description": "Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.",
+      "displayName": "Enforce Depot Acceptance Policy",
+      "operations": [
+        {
+          "objectTypeApiName": "DepotAcceptancePolicy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "acceptedCategories": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AcceptedCategories",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnforcedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -318,174 +512,34 @@
           },
           "description": "",
           "displayName": "IsEnforced",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "policyName": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "PolicyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.declare-pipeline-boundary",
-      "status": "ACTIVE"
-    },
-    "enforce-depot-acceptance-policy": {
-      "apiName": "enforce-depot-acceptance-policy",
-      "description": "Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.",
-      "displayName": "Enforce Depot Acceptance Policy",
-      "operations": [
-        {
-          "objectTypeApiName": "DepotAcceptancePolicy",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "acceptanceLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AcceptanceLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "effectiveFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EffectiveFrom",
-          "required": false,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isCurrentlyActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCurrentlyActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "policyCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PolicyCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "restrictions": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Restrictions",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +566,7 @@
     },
     "publish-safety-handbook": {
       "apiName": "publish-safety-handbook",
-      "description": "Publishes a new version of a safety handbook and sets the publishedAt timestamp.",
+      "description": "Publishes a safety handbook to the public reference surface, marking it as published and recording the publication timestamp.",
       "displayName": "Publish Safety Handbook",
       "operations": [
         {
@@ -528,6 +582,15 @@
           "description": "",
           "displayName": "ApplicableCategories",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,12 +691,21 @@
           "required": true,
           "typeClasses": []
         },
-        "isMandatory": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsMandatory",
+          "displayName": "IsPublished",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -643,6 +715,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -663,15 +744,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-safety-handbook",
@@ -679,7 +751,7 @@
     },
     "register-material-catalog-entry": {
       "apiName": "register-material-catalog-entry",
-      "description": "Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.",
+      "description": "Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.",
       "displayName": "Register Material Catalog Entry",
       "operations": [
         {
@@ -688,21 +760,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "category": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "Category",
-          "required": true,
-          "typeClasses": []
-        },
-        "chemicalSymbol": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ChemicalSymbol",
           "required": true,
           "typeClasses": []
         },
@@ -795,21 +876,12 @@
             }
           }
         },
-        "hazardClass": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HazardClass",
-          "required": false,
-          "typeClasses": []
-        },
-        "isPubliclyListed": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPubliclyListed",
+          "displayName": "IsEgressPermitted",
           "required": false,
           "typeClasses": []
         },
@@ -822,12 +894,30 @@
           "required": true,
           "typeClasses": []
         },
-        "registeredAt": {
+        "materialSymbol": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RegisteredAt",
+          "displayName": "MaterialSymbol",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -856,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-toshi-kozan under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CollectionDepot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -991,11 +1073,20 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingBoundary",
+          "apiName": "governedHandbooks",
           "cardinality": "ONE",
-          "displayName": "governingBoundary",
+          "displayName": "governedHandbooks",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PipelineBoundary.boundary-excludes-operation.CollectionDepot",
+          "linkTypeRid": "ri.SafetyHandbook.handbook-applies-to-depot.CollectionDepot",
+          "objectTypeApiName": "SafetyHandbook",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "encompassingBoundary",
+          "cardinality": "ONE",
+          "displayName": "encompassingBoundary",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PipelineBoundary.boundary-encompasses-depot.CollectionDepot",
           "objectTypeApiName": "PipelineBoundary",
           "status": "ACTIVE"
         }
@@ -1004,7 +1095,7 @@
         "aliases": [],
         "apiName": "CollectionDepot",
         "datasources": [],
-        "description": "A physical collection point (depot) where e-waste can be dropped off. Location is expressed as a coarse region string (e.g. JP-13) — precise coordinates and throughput data are in",
+        "description": "A physical collection point for e-waste intake, represented as a public reference record with coarse regional location (no precise coordinates).",
         "displayName": "Collection Depot",
         "icon": {
           "color": "#2D72D2",
@@ -1014,12 +1105,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptancePolicy": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.CollectionDepot.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AcceptancePolicy",
-            "rid": "ri.CollectionDepot.acceptancePolicy",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollectionDepot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1110,24 +1213,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastVerifiedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastVerifiedAt",
-            "rid": "ri.CollectionDepot.lastVerifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "operatorId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.CollectionDepot.operatorId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollectionDepot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1140,6 +1231,18 @@
             },
             "displayName": "RegionCode",
             "rid": "ri.CollectionDepot.regionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollectionDepot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1180,7 +1283,7 @@
     "DepotAcceptancePolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1189,9 +1292,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "applicableDepots",
+          "apiName": "governedDepots",
           "cardinality": "ONE",
-          "displayName": "applicableDepots",
+          "displayName": "governedDepots",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CollectionDepot.depot-governed-by-policy.DepotAcceptancePolicy",
           "objectTypeApiName": "CollectionDepot",
@@ -1210,7 +1313,7 @@
         "aliases": [],
         "apiName": "DepotAcceptancePolicy",
         "datasources": [],
-        "description": "A policy record declaring that a specific collection depot accepts a specific material category. This is the join between depots and materials in the public reference layer.",
+        "description": "A policy record declaring which material categories a specific collection depot will accept.",
         "displayName": "Depot Acceptance Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1220,12 +1323,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acceptanceLevel": {
+          "acceptedCategories": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AcceptanceLevel",
-            "rid": "ri.DepotAcceptancePolicy.acceptanceLevel",
+            "displayName": "AcceptedCategories",
+            "rid": "ri.DepotAcceptancePolicy.acceptedCategories",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DepotAcceptancePolicy.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1244,24 +1359,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "effectiveFrom": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveFrom",
-            "rid": "ri.DepotAcceptancePolicy.effectiveFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DepotAcceptancePolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnforcedAt",
+            "rid": "ri.DepotAcceptancePolicy.enforcedAt",
             "status": {
               "type": "active"
             },
@@ -1304,36 +1419,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCurrentlyActive": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCurrentlyActive",
-            "rid": "ri.DepotAcceptancePolicy.isCurrentlyActive",
+            "displayName": "IsEnforced",
+            "rid": "ri.DepotAcceptancePolicy.isEnforced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyCode",
-            "rid": "ri.DepotAcceptancePolicy.policyCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DepotAcceptancePolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "restrictions": {
+          "policyName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Restrictions",
-            "rid": "ri.DepotAcceptancePolicy.restrictions",
+            "displayName": "PolicyName",
+            "rid": "ri.DepotAcceptancePolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DepotAcceptancePolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1374,7 +1501,7 @@
     "PipelineBoundary": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1383,10 +1510,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "excludedDepots",
+          "apiName": "encompassedDepots",
           "cardinality": "MANY",
-          "displayName": "excludedDepots",
-          "linkTypeRid": "ri.PipelineBoundary.boundary-excludes-operation.CollectionDepot",
+          "displayName": "encompassedDepots",
+          "linkTypeRid": "ri.PipelineBoundary.boundary-encompasses-depot.CollectionDepot",
           "objectTypeApiName": "CollectionDepot",
           "status": "ACTIVE"
         }
@@ -1395,7 +1522,7 @@
         "aliases": [],
         "apiName": "PipelineBoundary",
         "datasources": [],
-        "description": "A declarative record marking the boundary between the public reference layer (this ontology) and the physical pipeline (etzhayyim side). Documents what is explicitly excluded from",
+        "description": "A boundary marker distinguishing the public reference surface (this repo) from the physical pipeline (etzhayyim side), enforcing that custody, PII, and settlement data never cross",
         "displayName": "Pipeline Boundary",
         "icon": {
           "color": "#2D72D2",
@@ -1405,24 +1532,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundaryLabel": {
+          "boundaryName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BoundaryLabel",
-            "rid": "ri.PipelineBoundary.boundaryLabel",
+            "displayName": "BoundaryName",
+            "rid": "ri.PipelineBoundary.boundaryName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentMechanism": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConsentMechanism",
-            "rid": "ri.PipelineBoundary.consentMechanism",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PipelineBoundary.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1477,18 +1604,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "excludedOperations": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExcludedOperations",
-            "rid": "ri.PipelineBoundary.excludedOperations",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1513,12 +1628,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "isDeclared": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.PipelineBoundary.isEnforced",
+            "displayName": "IsDeclared",
+            "rid": "ri.PipelineBoundary.isDeclared",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PipelineBoundary.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pipelineScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PipelineScope",
+            "rid": "ri.PipelineBoundary.pipelineScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicSurfaceScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicSurfaceScope",
+            "rid": "ri.PipelineBoundary.publicSurfaceScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PipelineBoundary.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1559,7 +1722,7 @@
     "RecoverableMaterial": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1577,20 +1740,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingHandbooks",
-          "cardinality": "MANY",
-          "displayName": "governingHandbooks",
-          "linkTypeRid": "ri.RecoverableMaterial.material-covered-by-handbook.SafetyHandbook",
-          "objectTypeApiName": "SafetyHandbook",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingPolicies",
+          "apiName": "coveringPolicies",
           "cardinality": "ONE",
-          "displayName": "governingPolicies",
+          "displayName": "coveringPolicies",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.DepotAcceptancePolicy.policy-covers-material.RecoverableMaterial",
           "objectTypeApiName": "DepotAcceptancePolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.toshi-kozan-urban-mining-to-repository-anchor.RecoverableMaterial",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.toshi-kozan-urban-mining-to-canonical-parent.RecoverableMaterial",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1598,7 +1771,7 @@
         "aliases": [],
         "apiName": "RecoverableMaterial",
         "datasources": [],
-        "description": "A catalog entry for a material recoverable from e-waste, registered in the public reference layer. Category is validated against 7 permitted values. No float grades or valuation da",
+        "description": "A catalog entry for a material that can be recovered from e-waste, validated against the seven-category taxonomy defined in kotoba/src/types.ts.",
         "displayName": "Recoverable Material",
         "icon": {
           "color": "#2D72D2",
@@ -1608,24 +1781,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "category": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Category",
-            "rid": "ri.RecoverableMaterial.category",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecoverableMaterial.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chemicalSymbol": {
+          "catalogedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogedAt",
+            "rid": "ri.RecoverableMaterial.catalogedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "category": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChemicalSymbol",
-            "rid": "ri.RecoverableMaterial.chemicalSymbol",
+            "displayName": "Category",
+            "rid": "ri.RecoverableMaterial.category",
             "status": {
               "type": "active"
             },
@@ -1692,24 +1877,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardClass": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HazardClass",
-            "rid": "ri.RecoverableMaterial.hazardClass",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isPubliclyListed": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPubliclyListed",
-            "rid": "ri.RecoverableMaterial.isPubliclyListed",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.RecoverableMaterial.isEgressPermitted",
             "status": {
               "type": "active"
             },
@@ -1728,12 +1901,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "materialSymbol": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.RecoverableMaterial.registeredAt",
+            "displayName": "MaterialSymbol",
+            "rid": "ri.RecoverableMaterial.materialSymbol",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecoverableMaterial.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecoverableMaterial.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1774,7 +1971,7 @@
     "SafetyHandbook": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1783,12 +1980,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredMaterials",
-          "cardinality": "ONE",
-          "displayName": "coveredMaterials",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RecoverableMaterial.material-covered-by-handbook.SafetyHandbook",
-          "objectTypeApiName": "RecoverableMaterial",
+          "apiName": "applicableDepots",
+          "cardinality": "MANY",
+          "displayName": "applicableDepots",
+          "linkTypeRid": "ri.SafetyHandbook.handbook-applies-to-depot.CollectionDepot",
+          "objectTypeApiName": "CollectionDepot",
           "status": "ACTIVE"
         }
       ],
@@ -1796,7 +1992,7 @@
         "aliases": [],
         "apiName": "SafetyHandbook",
         "datasources": [],
-        "description": "A public safety handbook or guidance document governing the handling of specific material categories or depot operations.",
+        "description": "A published safety document governing handling procedures for specific material categories at collection depots.",
         "displayName": "Safety Handbook",
         "icon": {
           "color": "#2D72D2",
@@ -1812,6 +2008,18 @@
             },
             "displayName": "ApplicableCategories",
             "rid": "ri.SafetyHandbook.applicableCategories",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyHandbook.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1890,12 +2098,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMandatory": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsMandatory",
-            "rid": "ri.SafetyHandbook.isMandatory",
+            "displayName": "IsPublished",
+            "rid": "ri.SafetyHandbook.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyHandbook.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1908,6 +2128,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.SafetyHandbook.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyHandbook.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1937,18 +2169,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.SafetyHandbook.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SafetyHandbook",
@@ -1956,54 +2176,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "toshiKozanUrbanMiningGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "toshiKozanUrbanMiningGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.toshi-kozan-urban-mining-to-repository-anchor.RecoverableMaterial",
+          "objectTypeApiName": "RecoverableMaterial",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "toshiKozanUrbanMiningDomainItems",
+          "cardinality": "MANY",
+          "displayName": "toshiKozanUrbanMiningDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.toshi-kozan-urban-mining-to-canonical-parent.RecoverableMaterial",
+          "objectTypeApiName": "RecoverableMaterial",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiToshiKozan",
-    "description": "Public reference ontology for the urban mining (toshi-kozan) domain, covering recoverable material catalogs, collection depots, safety handbooks, and acceptance policies — excluding physical pipeline",
+    "description": "Public reference ontology for the urban mining (toshi-kozan) domain, governing recoverable material catalogs, collection depots, safety handbooks, and pipeline boundaries without physical custody or P",
     "displayName": "Toshi Kozan Urban Mining Reference",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-toshi-kozan-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

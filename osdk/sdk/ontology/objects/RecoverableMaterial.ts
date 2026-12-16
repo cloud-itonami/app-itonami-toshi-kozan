@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CollectionDepot } from './CollectionDepot.js';
-import type { SafetyHandbook } from './SafetyHandbook.js';
 import type { DepotAcceptancePolicy } from './DepotAcceptancePolicy.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +20,48 @@ import type {
 
 export namespace RecoverableMaterial {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'catalogedAt'
     | 'category'
-    | 'chemicalSymbol'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardClass'
-    | 'isPubliclyListed'
+    | 'isEgressPermitted'
     | 'materialName'
-    | 'registeredAt'
+    | 'materialSymbol'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly acceptingDepots: $SingleLinkAccessor<CollectionDepot>;
-    readonly governingHandbooks: SafetyHandbook.ObjectSet;
-    readonly governingPolicies: $SingleLinkAccessor<DepotAcceptancePolicy>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveringPolicies: $SingleLinkAccessor<DepotAcceptancePolicy>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalSymbol'
+     *   display name: 'CatalogedAt'
      */
-    readonly chemicalSymbol: $PropType['string'] | undefined;
+    readonly catalogedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Category'
+     */
+    readonly category: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +95,9 @@ export namespace RecoverableMaterial {
     /**
      *   property status: active
      *
-     *   display name: 'HazardClass'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly hazardClass: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsPubliclyListed'
-     */
-    readonly isPubliclyListed: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -103,9 +107,21 @@ export namespace RecoverableMaterial {
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'MaterialSymbol'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly materialSymbol: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +164,7 @@ export interface RecoverableMaterial extends $ObjectTypeDefinition {
     strictProps: RecoverableMaterial.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RecoverableMaterial';
-    description: 'A catalog entry for a material recoverable from e-waste, registered in the public reference layer. Category is validated against 7 permitted values. No float grades or valuation da';
+    description: 'A catalog entry for a material that can be recovered from e-waste, validated against the seven-category taxonomy defined in kotoba/src/types.ts.';
     displayName: 'Recoverable Material';
     icon: {
       type: 'blueprint';
@@ -157,15 +173,16 @@ export interface RecoverableMaterial extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       acceptingDepots: $ObjectMetadata.Link<CollectionDepot, false>;
-      governingHandbooks: $ObjectMetadata.Link<SafetyHandbook, true>;
-      governingPolicies: $ObjectMetadata.Link<DepotAcceptancePolicy, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveringPolicies: $ObjectMetadata.Link<DepotAcceptancePolicy, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +191,21 @@ export interface RecoverableMaterial extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalSymbol'
+       *   display name: 'CatalogedAt'
        */
-      chemicalSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Category'
+       */
+      category: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +239,9 @@ export interface RecoverableMaterial extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardClass'
+       *   display name: 'IsEgressPermitted'
        */
-      hazardClass: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsPubliclyListed'
-       */
-      isPubliclyListed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,9 +251,21 @@ export interface RecoverableMaterial extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'MaterialSymbol'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      materialSymbol: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

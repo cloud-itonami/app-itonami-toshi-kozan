@@ -17,36 +17,39 @@ import type {
 
 export namespace PipelineBoundary {
   export type PropertyKeys =
-    | 'boundaryLabel'
-    | 'consentMechanism'
+    | 'boundaryName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'excludedOperations'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
+    | 'isDeclared'
+    | 'ontologyVerificationState'
+    | 'pipelineScope'
+    | 'publicSurfaceScope'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly excludedDepots: CollectionDepot.ObjectSet;
+    readonly encompassedDepots: CollectionDepot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryLabel'
+     *   display name: 'BoundaryName'
      */
-    readonly boundaryLabel: $PropType['string'] | undefined;
+    readonly boundaryName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentMechanism'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentMechanism: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,12 +77,6 @@ export namespace PipelineBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'ExcludedOperations'
-     */
-    readonly excludedOperations: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -92,9 +89,33 @@ export namespace PipelineBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'IsDeclared'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly isDeclared: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PipelineScope'
+     */
+    readonly pipelineScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicSurfaceScope'
+     */
+    readonly publicSurfaceScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PipelineBoundary extends $ObjectTypeDefinition {
     strictProps: PipelineBoundary.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PipelineBoundary';
-    description: 'A declarative record marking the boundary between the public reference layer (this ontology) and the physical pipeline (etzhayyim side). Documents what is explicitly excluded from';
+    description: 'A boundary marker distinguishing the public reference surface (this repo) from the physical pipeline (etzhayyim side), enforcing that custody, PII, and settlement data never cross';
     displayName: 'Pipeline Boundary';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface PipelineBoundary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      excludedDepots: $ObjectMetadata.Link<CollectionDepot, true>;
+      encompassedDepots: $ObjectMetadata.Link<CollectionDepot, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,15 @@ export interface PipelineBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryLabel'
+       *   display name: 'BoundaryName'
        */
-      boundaryLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      boundaryName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentMechanism'
+       *   display name: 'CanonicalTargetId'
        */
-      consentMechanism: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,12 +218,6 @@ export interface PipelineBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExcludedOperations'
-       */
-      excludedOperations: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +230,33 @@ export interface PipelineBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'IsDeclared'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeclared: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PipelineScope'
+       */
+      pipelineScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicSurfaceScope'
+       */
+      publicSurfaceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

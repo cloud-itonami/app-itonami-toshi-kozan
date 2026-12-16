@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace declarePipelineBoundary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundaryLabel: {
-      displayName: 'BoundaryLabel';
+    boundaryName: {
+      displayName: 'BoundaryName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentMechanism: {
-      displayName: 'ConsentMechanism';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,12 +47,6 @@ export namespace declarePipelineBoundary {
       nullable: false;
       type: 'string';
     };
-    excludedOperations: {
-      displayName: 'ExcludedOperations';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,11 +59,35 @@ export namespace declarePipelineBoundary {
       nullable: false;
       type: 'string';
     };
-    isEnforced: {
-      displayName: 'IsEnforced';
+    isDeclared: {
+      displayName: 'IsDeclared';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pipelineScope: {
+      displayName: 'PipelineScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicSurfaceScope: {
+      displayName: 'PublicSurfaceScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,12 @@ export namespace declarePipelineBoundary {
   };
 
   /**
-   * Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.
+   * Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.
    */
   export interface Params {
-    readonly boundaryLabel: ActionParam.PrimitiveType<'string'>;
+    readonly boundaryName: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentMechanism: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace declarePipelineBoundary {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly excludedOperations: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeclared?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pipelineScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicSurfaceScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace declarePipelineBoundary {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.
+     * Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: declarePipelineBoundary.Params,
@@ -132,29 +156,32 @@ export namespace declarePipelineBoundary {
 }
 
 /**
- * Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.
+ * Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} boundaryLabel
- * @param {ActionParam.PrimitiveType<"string">} consentMechanism
+ * @param {ActionParam.PrimitiveType<"string">} boundaryName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} excludedOperations
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeclared]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineScope
+ * @param {ActionParam.PrimitiveType<"string">} publicSurfaceScope
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface declarePipelineBoundary extends ActionDefinition<declarePipelineBoundary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'declarePipelineBoundary';
-    description: 'Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.';
+    description: 'Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.';
     displayName: 'Declare Pipeline Boundary';
     modifiedEntities: {
       PipelineBoundary: {

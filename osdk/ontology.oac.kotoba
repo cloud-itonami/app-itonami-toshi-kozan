@@ -6,58 +6,60 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-toshi-kozan")
   (:iri-base "https://itonami.cloud/ns/toshi-kozan-urban-mining#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :toshi-kozan-urban-mining/RecoverableMaterial
     (:extends [:kotoba/Resource])
-    (:implements [:toshi-kozan-urban-mining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toshi-kozan-urban-mining/entityId)
-    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/chemicalSymbol :toshi-kozan-urban-mining/materialName :toshi-kozan-urban-mining/category :toshi-kozan-urban-mining/hazardClass :toshi-kozan-urban-mining/isPubliclyListed :toshi-kozan-urban-mining/registeredAt])
-    (:invariant "Every RecoverableMaterial must have a category value within the 7 permitted set and isPubliclyListed must be true for inclusion in the publi")
-    (:meaning "Ensures that only materials with validated categories and public-listing status appear in the reference ontology."))
+    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/materialSymbol :toshi-kozan-urban-mining/materialName :toshi-kozan-urban-mining/category :toshi-kozan-urban-mining/isEgressPermitted :toshi-kozan-urban-mining/catalogedAt])
+    (:invariant "Every RecoverableMaterial must have a category matching one of the seven validated values; egressPermitted must be explicitly set at registr")
+    (:meaning "Authoritative registry for recoverable material entries with category validation"))
 
   (class :toshi-kozan-urban-mining/CollectionDepot
     (:extends [:kotoba/Resource])
-    (:implements [:toshi-kozan-urban-mining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toshi-kozan-urban-mining/entityId)
-    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/depotName :toshi-kozan-urban-mining/regionCode :toshi-kozan-urban-mining/operatorId :toshi-kozan-urban-mining/acceptancePolicy :toshi-kozan-urban-mining/isActive :toshi-kozan-urban-mining/lastVerifiedAt])
-    (:invariant "CollectionDepot.regionCode must match the pattern JP-'d{2} and no property of type double may exist on any depot-related object.")
-    (:meaning "Enforces that depot locations are expressed as coarse region strings, never as float coordinates."))
-
-  (class :toshi-kozan-urban-mining/SafetyHandbook
-    (:extends [:kotoba/Resource])
-    (:implements [:toshi-kozan-urban-mining/DomainGovernedArtifact])
-    (:primary-key :toshi-kozan-urban-mining/entityId)
-    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/handbookTitle :toshi-kozan-urban-mining/version :toshi-kozan-urban-mining/applicableCategories :toshi-kozan-urban-mining/isMandatory :toshi-kozan-urban-mining/publishedAt])
-    (:invariant "No objectType in this ontology may contain properties related to custody transfer, monetary valuation, or personally identifiable informatio")
-    (:meaning "Guarantees that custody, sorting, valuation, and PII data never enter the public reference ontology."))
+    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/depotName :toshi-kozan-urban-mining/regionCode :toshi-kozan-urban-mining/isActive :toshi-kozan-urban-mining/activatedAt])
+    (:invariant "No precise coordinates may be stored; regionCode must be a valid Japanese prefecture code. Depot activation requires explicit boolean toggle")
+    (:meaning "Public directory of collection depots with coarse regional location"))
 
   (class :toshi-kozan-urban-mining/DepotAcceptancePolicy
     (:extends [:kotoba/Resource])
-    (:implements [:toshi-kozan-urban-mining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toshi-kozan-urban-mining/entityId)
-    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/policyCode :toshi-kozan-urban-mining/acceptanceLevel :toshi-kozan-urban-mining/restrictions :toshi-kozan-urban-mining/effectiveFrom :toshi-kozan-urban-mining/isCurrentlyActive])
-    (:invariant "Every DepotAcceptancePolicy must link to at least one RecoverableMaterial via policyCoversMaterial, and the acceptanceLevel must be a valid")
-    (:meaning "Maintains referential integrity between depot acceptance policies and the material categories they govern."))
+    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/policyName :toshi-kozan-urban-mining/acceptedCategories :toshi-kozan-urban-mining/isEnforced :toshi-kozan-urban-mining/enforcedAt])
+    (:invariant "A DepotAcceptancePolicy must reference at least one RecoverableMaterial category; enforcement state must be explicitly toggled.")
+    (:meaning "Registry governing which material categories each depot accepts"))
+
+  (class :toshi-kozan-urban-mining/SafetyHandbook
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :toshi-kozan-urban-mining/entityId)
+    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/handbookTitle :toshi-kozan-urban-mining/applicableCategories :toshi-kozan-urban-mining/isPublished :toshi-kozan-urban-mining/publishedAt])
+    (:invariant "A SafetyHandbook must declare applicableCategories before publication; publishedAt must be set only when isPublished transitions to true.")
+    (:meaning "Registry for published safety documents covering material handling"))
 
   (class :toshi-kozan-urban-mining/PipelineBoundary
     (:extends [:kotoba/Resource])
-    (:implements [:toshi-kozan-urban-mining/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toshi-kozan-urban-mining/entityId)
-    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/boundaryLabel :toshi-kozan-urban-mining/excludedOperations :toshi-kozan-urban-mining/consentMechanism :toshi-kozan-urban-mining/isEnforced :toshi-kozan-urban-mining/declaredAt])
-    (:invariant "SafetyHandbook.version must be a non-empty semver-compatible string, and applicableCategories must not be empty.")
-    (:meaning "Ensures safety handbooks are versioned and their applicable categories are declared."))
+    (:required [:toshi-kozan-urban-mining/entityId :toshi-kozan-urban-mining/boundaryName :toshi-kozan-urban-mining/publicSurfaceScope :toshi-kozan-urban-mining/pipelineScope :toshi-kozan-urban-mining/isDeclared :toshi-kozan-urban-mining/declaredAt])
+    (:invariant "No custody, PII, or settlement data may be represented within any PipelineBoundary's publicSurfaceScope; boundary declaration is immutable o")
+    (:meaning "Registry enforcing the boundary between public reference and physical pipeline"))
 
   (relation :toshi-kozan-urban-mining/depotAcceptsMaterial
     (:from :toshi-kozan-urban-mining/CollectionDepot)
     (:to :toshi-kozan-urban-mining/RecoverableMaterial)
-    (:foreign-key :toshi-kozan-urban-mining/entityId))
-
-  (relation :toshi-kozan-urban-mining/materialCoveredByHandbook
-    (:from :toshi-kozan-urban-mining/RecoverableMaterial)
-    (:to :toshi-kozan-urban-mining/SafetyHandbook)
     (:foreign-key :toshi-kozan-urban-mining/entityId))
 
   (relation :toshi-kozan-urban-mining/depotGovernedByPolicy
@@ -70,39 +72,56 @@
     (:to :toshi-kozan-urban-mining/RecoverableMaterial)
     (:foreign-key :toshi-kozan-urban-mining/entityId))
 
-  (relation :toshi-kozan-urban-mining/boundaryExcludesOperation
+  (relation :toshi-kozan-urban-mining/handbookAppliesToDepot
+    (:from :toshi-kozan-urban-mining/SafetyHandbook)
+    (:to :toshi-kozan-urban-mining/CollectionDepot)
+    (:foreign-key :toshi-kozan-urban-mining/entityId))
+
+  (relation :toshi-kozan-urban-mining/boundaryEncompassesDepot
     (:from :toshi-kozan-urban-mining/PipelineBoundary)
     (:to :toshi-kozan-urban-mining/CollectionDepot)
     (:foreign-key :toshi-kozan-urban-mining/entityId))
+
+  (cross-relation :toshi-kozan-urban-mining/toshiKozanUrbanMiningToRepositoryAnchor
+    (:from :toshi-kozan-urban-mining/RecoverableMaterial)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :toshi-kozan-urban-mining/repositoryAnchorId))
+
+  (cross-relation :toshi-kozan-urban-mining/toshiKozanUrbanMiningToCanonicalParent
+    (:from :toshi-kozan-urban-mining/RecoverableMaterial)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :toshi-kozan-urban-mining/canonicalTargetId))
 
   (action :toshi-kozan-urban-mining/register-material-catalog-entry
     (:target :toshi-kozan-urban-mining/RecoverableMaterial)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values."))
+    (:meaning "Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture."))
 
   (action :toshi-kozan-urban-mining/activate-collection-depot
     (:target :toshi-kozan-urban-mining/CollectionDepot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a collection depot as operational and records the activation timestamp."))
-
-  (action :toshi-kozan-urban-mining/publish-safety-handbook
-    (:target :toshi-kozan-urban-mining/SafetyHandbook)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Publishes a new version of a safety handbook and sets the publishedAt timestamp."))
+    (:meaning "Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp."))
 
   (action :toshi-kozan-urban-mining/enforce-depot-acceptance-policy
     (:target :toshi-kozan-urban-mining/DepotAcceptancePolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a depot acceptance policy to active status, linking it to the applicable depot and material category."))
+    (:meaning "Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp."))
+
+  (action :toshi-kozan-urban-mining/publish-safety-handbook
+    (:target :toshi-kozan-urban-mining/SafetyHandbook)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a safety handbook to the public reference surface, marking it as published and recording the publication timestamp."))
 
   (action :toshi-kozan-urban-mining/declare-pipeline-boundary
     (:target :toshi-kozan-urban-mining/PipelineBoundary)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer."))
+    (:meaning "Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes."))
 
 )

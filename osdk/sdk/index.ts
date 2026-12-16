@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CollectionDepot,
   DepotAcceptancePolicy,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PipelineBoundary,
   RecoverableMaterial,
   SafetyHandbook,

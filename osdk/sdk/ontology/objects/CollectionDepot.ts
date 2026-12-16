@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RecoverableMaterial } from './RecoverableMaterial.js';
 import type { DepotAcceptancePolicy } from './DepotAcceptancePolicy.js';
+import type { SafetyHandbook } from './SafetyHandbook.js';
 import type { PipelineBoundary } from './PipelineBoundary.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,7 +20,8 @@ import type {
 
 export namespace CollectionDepot {
   export type PropertyKeys =
-    | 'acceptancePolicy'
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'depotName'
     | 'egressPermitted'
@@ -27,15 +29,16 @@ export namespace CollectionDepot {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastVerifiedAt'
-    | 'operatorId'
+    | 'ontologyVerificationState'
     | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly acceptedMaterials: RecoverableMaterial.ObjectSet;
-    readonly governingBoundary: $SingleLinkAccessor<PipelineBoundary>;
+    readonly encompassingBoundary: $SingleLinkAccessor<PipelineBoundary>;
+    readonly governedHandbooks: $SingleLinkAccessor<SafetyHandbook>;
     readonly governingPolicies: DepotAcceptancePolicy.ObjectSet;
   }
 
@@ -43,9 +46,15 @@ export namespace CollectionDepot {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptancePolicy'
+     *   display name: 'ActivatedAt'
      */
-    readonly acceptancePolicy: $PropType['string'] | undefined;
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,21 +100,21 @@ export namespace CollectionDepot {
     /**
      *   property status: active
      *
-     *   display name: 'LastVerifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OperatorId'
-     */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +157,7 @@ export interface CollectionDepot extends $ObjectTypeDefinition {
     strictProps: CollectionDepot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CollectionDepot';
-    description: 'A physical collection point (depot) where e-waste can be dropped off. Location is expressed as a coarse region string (e.g. JP-13) — precise coordinates and throughput data are in';
+    description: 'A physical collection point for e-waste intake, represented as a public reference record with coarse regional location (no precise coordinates).';
     displayName: 'Collection Depot';
     icon: {
       type: 'blueprint';
@@ -157,14 +166,15 @@ export interface CollectionDepot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       acceptedMaterials: $ObjectMetadata.Link<RecoverableMaterial, true>;
-      governingBoundary: $ObjectMetadata.Link<PipelineBoundary, false>;
+      encompassingBoundary: $ObjectMetadata.Link<PipelineBoundary, false>;
+      governedHandbooks: $ObjectMetadata.Link<SafetyHandbook, false>;
       governingPolicies: $ObjectMetadata.Link<DepotAcceptancePolicy, true>;
     };
     pluralDisplayName: '';
@@ -174,9 +184,15 @@ export interface CollectionDepot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptancePolicy'
+       *   display name: 'ActivatedAt'
        */
-      acceptancePolicy: $PropertyDef<'string', 'nullable', 'single'>;
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +238,21 @@ export interface CollectionDepot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastVerifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OperatorId'
-       */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
