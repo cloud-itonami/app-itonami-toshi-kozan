@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerMaterialCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    chemicalSymbol: {
-      displayName: 'ChemicalSymbol';
+    catalogedAt: {
+      displayName: 'CatalogedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    category: {
+      displayName: 'Category';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,14 +59,8 @@ export namespace registerMaterialCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    hazardClass: {
-      displayName: 'HazardClass';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isPubliclyListed: {
-      displayName: 'IsPubliclyListed';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -71,11 +71,23 @@ export namespace registerMaterialCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    registeredAt: {
-      displayName: 'RegisteredAt';
+    materialSymbol: {
+      displayName: 'MaterialSymbol';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,14 @@ export namespace registerMaterialCatalogEntry {
   };
 
   /**
-   * Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.
+   * Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly chemicalSymbol: ActionParam.PrimitiveType<'string'>;
+    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly category: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +123,15 @@ export namespace registerMaterialCatalogEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardClass?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly isPubliclyListed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEgressPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly materialName: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly materialSymbol: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerMaterialCatalogEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.
+     * Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMaterialCatalogEntry.Params,
@@ -140,30 +156,32 @@ export namespace registerMaterialCatalogEntry {
 }
 
 /**
- * Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.
+ * Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
  * @param {ActionParam.PrimitiveType<"string">} category
- * @param {ActionParam.PrimitiveType<"string">} chemicalSymbol
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [hazardClass]
- * @param {ActionParam.PrimitiveType<"boolean">} [isPubliclyListed]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEgressPermitted]
  * @param {ActionParam.PrimitiveType<"string">} materialName
- * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} materialSymbol
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerMaterialCatalogEntry extends ActionDefinition<registerMaterialCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMaterialCatalogEntry';
-    description: 'Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.';
+    description: 'Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.';
     displayName: 'Register Material Catalog Entry';
     modifiedEntities: {
       RecoverableMaterial: {

@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforceDepotAcceptancePolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptanceLevel: {
-      displayName: 'AcceptanceLevel';
+    acceptedCategories: {
+      displayName: 'AcceptedCategories';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +29,17 @@ export namespace enforceDepotAcceptancePolicy {
       nullable: false;
       type: 'timestamp';
     };
-    effectiveFrom: {
-      displayName: 'EffectiveFrom';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enforcedAt: {
+      displayName: 'EnforcedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,22 +59,28 @@ export namespace enforceDepotAcceptancePolicy {
       nullable: false;
       type: 'string';
     };
-    isCurrentlyActive: {
-      displayName: 'IsCurrentlyActive';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    policyCode: {
-      displayName: 'PolicyCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    policyName: {
+      displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    restrictions: {
-      displayName: 'Restrictions';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +98,18 @@ export namespace enforceDepotAcceptancePolicy {
   };
 
   /**
-   * Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.
+   * Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.
    */
   export interface Params {
-    readonly acceptanceLevel: ActionParam.PrimitiveType<'string'>;
+    readonly acceptedCategories: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly effectiveFrom?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enforcedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +117,13 @@ export namespace enforceDepotAcceptancePolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrentlyActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly policyCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly restrictions: ActionParam.PrimitiveType<'string'>;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace enforceDepotAcceptancePolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.
+     * Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforceDepotAcceptancePolicy.Params,
@@ -132,29 +148,31 @@ export namespace enforceDepotAcceptancePolicy {
 }
 
 /**
- * Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.
+ * Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} acceptanceLevel
+ * @param {ActionParam.PrimitiveType<"string">} acceptedCategories
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [effectiveFrom]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [enforcedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyActive]
- * @param {ActionParam.PrimitiveType<"string">} policyCode
- * @param {ActionParam.PrimitiveType<"string">} restrictions
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enforceDepotAcceptancePolicy extends ActionDefinition<enforceDepotAcceptancePolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforceDepotAcceptancePolicy';
-    description: 'Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.';
+    description: 'Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.';
     displayName: 'Enforce Depot Acceptance Policy';
     modifiedEntities: {
       DepotAcceptancePolicy: {

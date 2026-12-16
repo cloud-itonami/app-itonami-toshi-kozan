@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RecoverableMaterial } from './RecoverableMaterial.js';
+import type { CollectionDepot } from './CollectionDepot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +18,22 @@ import type {
 export namespace SafetyHandbook {
   export type PropertyKeys =
     | 'applicableCategories'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'handbookTitle'
-    | 'isMandatory'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredMaterials: $SingleLinkAccessor<RecoverableMaterial>;
+    readonly applicableDepots: CollectionDepot.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +43,12 @@ export namespace SafetyHandbook {
      *   display name: 'ApplicableCategories'
      */
     readonly applicableCategories: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +88,27 @@ export namespace SafetyHandbook {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'IsPublished'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace SafetyHandbook {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface SafetyHandbook extends $ObjectTypeDefinition {
     strictProps: SafetyHandbook.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyHandbook';
-    description: 'A public safety handbook or guidance document governing the handling of specific material categories or depot operations.';
+    description: 'A published safety document governing handling procedures for specific material categories at collection depots.';
     displayName: 'Safety Handbook';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface SafetyHandbook extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredMaterials: $ObjectMetadata.Link<RecoverableMaterial, false>;
+      applicableDepots: $ObjectMetadata.Link<CollectionDepot, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +178,12 @@ export interface SafetyHandbook extends $ObjectTypeDefinition {
        *   display name: 'ApplicableCategories'
        */
       applicableCategories: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +223,27 @@ export interface SafetyHandbook extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'IsPublished'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface SafetyHandbook extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SafetyHandbook';
     status: 'ACTIVE';

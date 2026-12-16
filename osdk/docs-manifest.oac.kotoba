@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-toshi-kozan
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.toshikozanurbanmining.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-toshi-kozan")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 16753)
+    (:md/sha256 "8d5ba1b42b5129337572c2c499fc6e5f2af3439c7b4bfd449cd76829aa5441c9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8093)
+    (:md/sha256 "824eb48048f000e11c0b5d55ebcd3fe4321f3659de20b60f5ad3683cba61df3a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 15002)
+    (:md/sha256 "501ffccac0d4a5b0048a0f023935d66174fce9f47b9667c5ba4aad9327ebdda5"))
+
+)

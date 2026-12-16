@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateCollectionDepot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acceptancePolicy: {
-      displayName: 'AcceptancePolicy';
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -56,25 +62,25 @@ export namespace activateCollectionDepot {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastVerifiedAt: {
-      displayName: 'LastVerifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    operatorId: {
-      displayName: 'OperatorId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     regionCode: {
       displayName: 'RegionCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +98,12 @@ export namespace activateCollectionDepot {
   };
 
   /**
-   * Marks a collection depot as operational and records the activation timestamp.
+   * Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.
    */
   export interface Params {
-    readonly acceptancePolicy?: ActionParam.PrimitiveType<'string'> | null;
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +117,13 @@ export namespace activateCollectionDepot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly operatorId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace activateCollectionDepot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a collection depot as operational and records the activation timestamp.
+     * Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateCollectionDepot.Params,
@@ -140,30 +148,31 @@ export namespace activateCollectionDepot {
 }
 
 /**
- * Marks a collection depot as operational and records the activation timestamp.
+ * Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [acceptancePolicy]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} depotName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} operatorId
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateCollectionDepot extends ActionDefinition<activateCollectionDepot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateCollectionDepot';
-    description: 'Marks a collection depot as operational and records the activation timestamp.';
+    description: 'Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.';
     displayName: 'Activate Collection Depot';
     modifiedEntities: {
       CollectionDepot: {

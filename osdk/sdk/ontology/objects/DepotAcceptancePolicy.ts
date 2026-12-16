@@ -18,31 +18,39 @@ import type {
 
 export namespace DepotAcceptancePolicy {
   export type PropertyKeys =
-    | 'acceptanceLevel'
+    | 'acceptedCategories'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effectiveFrom'
     | 'egressPermitted'
+    | 'enforcedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCurrentlyActive'
-    | 'policyCode'
-    | 'restrictions'
+    | 'isEnforced'
+    | 'ontologyVerificationState'
+    | 'policyName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableDepots: $SingleLinkAccessor<CollectionDepot>;
     readonly coveredMaterials: RecoverableMaterial.ObjectSet;
+    readonly governedDepots: $SingleLinkAccessor<CollectionDepot>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptanceLevel'
+     *   display name: 'AcceptedCategories'
      */
-    readonly acceptanceLevel: $PropType['string'] | undefined;
+    readonly acceptedCategories: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +60,15 @@ export namespace DepotAcceptancePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveFrom'
-     */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnforcedAt'
+     */
+    readonly enforcedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +90,27 @@ export namespace DepotAcceptancePolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsCurrentlyActive'
+     *   display name: 'IsEnforced'
      */
-    readonly isCurrentlyActive: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Restrictions'
+     *   display name: 'PolicyName'
      */
-    readonly restrictions: $PropType['string'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface DepotAcceptancePolicy extends $ObjectTypeDefinition {
     strictProps: DepotAcceptancePolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DepotAcceptancePolicy';
-    description: 'A policy record declaring that a specific collection depot accepts a specific material category. This is the join between depots and materials in the public reference layer.';
+    description: 'A policy record declaring which material categories a specific collection depot will accept.';
     displayName: 'Depot Acceptance Policy';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface DepotAcceptancePolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableDepots: $ObjectMetadata.Link<CollectionDepot, false>;
       coveredMaterials: $ObjectMetadata.Link<RecoverableMaterial, true>;
+      governedDepots: $ObjectMetadata.Link<CollectionDepot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +178,15 @@ export interface DepotAcceptancePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptanceLevel'
+       *   display name: 'AcceptedCategories'
        */
-      acceptanceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      acceptedCategories: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +196,15 @@ export interface DepotAcceptancePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveFrom'
-       */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnforcedAt'
+       */
+      enforcedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +226,27 @@ export interface DepotAcceptancePolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCurrentlyActive'
+       *   display name: 'IsEnforced'
        */
-      isCurrentlyActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyCode'
+       *   display name: 'OntologyVerificationState'
        */
-      policyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Restrictions'
+       *   display name: 'PolicyName'
        */
-      restrictions: $PropertyDef<'string', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

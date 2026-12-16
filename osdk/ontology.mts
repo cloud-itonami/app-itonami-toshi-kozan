@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-toshi-kozan under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objRecoverableMaterial = defineObject({
   apiName: "RecoverableMaterial",
   displayName: "Recoverable Material",
   pluralDisplayName: "Recoverable Materials",
-  description: "A catalog entry for a material recoverable from e-waste, registered in the public reference layer. Category is validated against 7 permitted values. No float grades or valuation da",
+  description: "A catalog entry for a material that can be recovered from e-waste, validated against the seven-category taxonomy defined in kotoba/src/types.ts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    chemicalSymbol: str(),
+    materialSymbol: str(),
     materialName: str(),
     category: str(),
-    hazardClass: str(),
-    isPubliclyListed: bool(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEgressPermitted: bool(),
+    catalogedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +155,7 @@ export const objCollectionDepot = defineObject({
   apiName: "CollectionDepot",
   displayName: "Collection Depot",
   pluralDisplayName: "Collection Depots",
-  description: "A physical collection point (depot) where e-waste can be dropped off. Location is expressed as a coarse region string (e.g. JP-13) — precise coordinates and throughput data are in",
+  description: "A physical collection point for e-waste intake, represented as a public reference record with coarse regional location (no precise coordinates).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,38 +163,15 @@ export const objCollectionDepot = defineObject({
     entityId: str(),
     depotName: str(),
     regionCode: str(),
-    operatorId: str(),
-    acceptancePolicy: str(),
     isActive: bool(),
-    lastVerifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSafetyHandbook = defineObject({
-  apiName: "SafetyHandbook",
-  displayName: "Safety Handbook",
-  pluralDisplayName: "Safety Handbooks",
-  description: "A public safety handbook or guidance document governing the handling of specific material categories or depot operations.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    handbookTitle: str(),
-    version: str(),
-    applicableCategories: str(),
-    isMandatory: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +181,49 @@ export const objDepotAcceptancePolicy = defineObject({
   apiName: "DepotAcceptancePolicy",
   displayName: "Depot Acceptance Policy",
   pluralDisplayName: "Depot Acceptance Policys",
-  description: "A policy record declaring that a specific collection depot accepts a specific material category. This is the join between depots and materials in the public reference layer.",
+  description: "A policy record declaring which material categories a specific collection depot will accept.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    policyCode: str(),
-    acceptanceLevel: str(),
-    restrictions: str(),
-    effectiveFrom: ts(),
-    isCurrentlyActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    policyName: str(),
+    acceptedCategories: str(),
+    isEnforced: bool(),
+    enforcedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSafetyHandbook = defineObject({
+  apiName: "SafetyHandbook",
+  displayName: "Safety Handbook",
+  pluralDisplayName: "Safety Handbooks",
+  description: "A published safety document governing handling procedures for specific material categories at collection depots.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    handbookTitle: str(),
+    applicableCategories: str(),
+    isPublished: bool(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +233,24 @@ export const objPipelineBoundary = defineObject({
   apiName: "PipelineBoundary",
   displayName: "Pipeline Boundary",
   pluralDisplayName: "Pipeline Boundarys",
-  description: "A declarative record marking the boundary between the public reference layer (this ontology) and the physical pipeline (etzhayyim side). Documents what is explicitly excluded from",
+  description: "A boundary marker distinguishing the public reference surface (this repo) from the physical pipeline (etzhayyim side), enforcing that custody, PII, and settlement data never cross",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    boundaryLabel: str(),
-    excludedOperations: str(),
-    consentMechanism: str(),
-    isEnforced: bool(),
+    boundaryName: str(),
+    publicSurfaceScope: str(),
+    pipelineScope: str(),
+    isDeclared: bool(),
     declaredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -225,29 +279,6 @@ export const linkDepotAcceptsMaterial = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMaterialCoveredByHandbook = defineLink({
-  apiName: "materialCoveredByHandbook",
-  one: {
-    object: objRecoverableMaterial,
-    metadata: {
-      apiName: "governingHandbooks",
-      displayName: "governingHandbooks",
-      pluralDisplayName: "governingHandbooks",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSafetyHandbook,
-    metadata: {
-      apiName: "coveredMaterials",
-      displayName: "coveredMaterials",
-      pluralDisplayName: "coveredMaterials",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
 export const linkDepotGovernedByPolicy = defineLink({
   apiName: "depotGovernedByPolicy",
   one: {
@@ -262,9 +293,9 @@ export const linkDepotGovernedByPolicy = defineLink({
   toMany: {
     object: objDepotAcceptancePolicy,
     metadata: {
-      apiName: "applicableDepots",
-      displayName: "applicableDepots",
-      pluralDisplayName: "applicableDepots",
+      apiName: "governedDepots",
+      displayName: "governedDepots",
+      pluralDisplayName: "governedDepots",
       visibility: "NORMAL",
     },
   },
@@ -285,47 +316,116 @@ export const linkPolicyCoversMaterial = defineLink({
   toMany: {
     object: objRecoverableMaterial,
     metadata: {
-      apiName: "governingPolicies",
-      displayName: "governingPolicies",
-      pluralDisplayName: "governingPolicies",
+      apiName: "coveringPolicies",
+      displayName: "coveringPolicies",
+      pluralDisplayName: "coveringPolicies",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBoundaryExcludesOperation = defineLink({
-  apiName: "boundaryExcludesOperation",
+export const linkHandbookAppliesToDepot = defineLink({
+  apiName: "handbookAppliesToDepot",
   one: {
-    object: objPipelineBoundary,
+    object: objSafetyHandbook,
     metadata: {
-      apiName: "excludedDepots",
-      displayName: "excludedDepots",
-      pluralDisplayName: "excludedDepots",
+      apiName: "applicableDepots",
+      displayName: "applicableDepots",
+      pluralDisplayName: "applicableDepots",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCollectionDepot,
     metadata: {
-      apiName: "governingBoundary",
-      displayName: "governingBoundary",
-      pluralDisplayName: "governingBoundary",
+      apiName: "governedHandbooks",
+      displayName: "governedHandbooks",
+      pluralDisplayName: "governedHandbooks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkBoundaryEncompassesDepot = defineLink({
+  apiName: "boundaryEncompassesDepot",
+  one: {
+    object: objPipelineBoundary,
+    metadata: {
+      apiName: "encompassedDepots",
+      displayName: "encompassedDepots",
+      pluralDisplayName: "encompassedDepots",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCollectionDepot,
+    metadata: {
+      apiName: "encompassingBoundary",
+      displayName: "encompassingBoundary",
+      pluralDisplayName: "encompassingBoundary",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "toshiKozanUrbanMiningToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "toshiKozanUrbanMiningGovernedRecords",
+      displayName: "toshiKozanUrbanMiningGovernedRecords",
+      pluralDisplayName: "toshiKozanUrbanMiningGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRecoverableMaterial,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "toshiKozanUrbanMiningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "toshiKozanUrbanMiningDomainItems",
+      displayName: "toshiKozanUrbanMiningDomainItems",
+      pluralDisplayName: "toshiKozanUrbanMiningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRecoverableMaterial,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterMaterialCatalogEntry = defineCreateObjectAction({
   objectType: objRecoverableMaterial,
   apiName: "register-material-catalog-entry",
   displayName: "Register Material Catalog Entry",
-  description: "Registers a new recoverable material into the public reference catalog, validating the category against the 7 permitted values.",
+  description: "Registers a new recoverable material into the public catalog, validating the category against the seven-value taxonomy and setting egress posture.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    chemicalSymbol: reqStr(),
+    materialSymbol: reqStr(),
     materialName: reqStr(),
     category: reqStr(),
     egressPermitted: reqBool(),
@@ -340,32 +440,13 @@ export const actionActivateCollectionDepot = defineCreateObjectAction({
   objectType: objCollectionDepot,
   apiName: "activate-collection-depot",
   displayName: "Activate Collection Depot",
-  description: "Marks a collection depot as operational and records the activation timestamp.",
+  description: "Activates a collection depot for public reference, setting the isActive flag and recording the activation timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     depotName: reqStr(),
     regionCode: reqStr(),
-    operatorId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSafetyHandbook = defineCreateObjectAction({
-  objectType: objSafetyHandbook,
-  apiName: "publish-safety-handbook",
-  displayName: "Publish Safety Handbook",
-  description: "Publishes a new version of a safety handbook and sets the publishedAt timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    handbookTitle: reqStr(),
-    version: reqStr(),
-    applicableCategories: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,13 +459,32 @@ export const actionEnforceDepotAcceptancePolicy = defineCreateObjectAction({
   objectType: objDepotAcceptancePolicy,
   apiName: "enforce-depot-acceptance-policy",
   displayName: "Enforce Depot Acceptance Policy",
-  description: "Sets a depot acceptance policy to active status, linking it to the applicable depot and material category.",
+  description: "Toggles enforcement of a depot acceptance policy and updates the enforcement timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    policyCode: reqStr(),
-    acceptanceLevel: reqStr(),
-    restrictions: reqStr(),
+    policyName: reqStr(),
+    acceptedCategories: reqStr(),
+    isEnforced: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishSafetyHandbook = defineCreateObjectAction({
+  objectType: objSafetyHandbook,
+  apiName: "publish-safety-handbook",
+  displayName: "Publish Safety Handbook",
+  description: "Publishes a safety handbook to the public reference surface, marking it as published and recording the publication timestamp.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    handbookTitle: reqStr(),
+    applicableCategories: reqStr(),
+    isPublished: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +497,13 @@ export const actionDeclarePipelineBoundary = defineCreateObjectAction({
   objectType: objPipelineBoundary,
   apiName: "declare-pipeline-boundary",
   displayName: "Declare Pipeline Boundary",
-  description: "Declares or updates a boundary record documenting which pipeline operations are excluded from the public reference layer.",
+  description: "Formally declares a pipeline boundary, documenting the separation between public reference and physical pipeline scopes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    boundaryLabel: reqStr(),
-    excludedOperations: reqStr(),
-    consentMechanism: reqStr(),
+    boundaryName: reqStr(),
+    publicSurfaceScope: reqStr(),
+    pipelineScope: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
